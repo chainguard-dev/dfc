@@ -12,7 +12,7 @@ WORKDIR /app
 COPY . /app
 
 # set up nonroot system user
-RUN adduser --system --shell /bin/bash nonroot && \
+RUN adduser --system --shell /bin/bash --disabled-password nonroot && \
     chown -R nonroot /app && \
     cd /app && \
     composer install
