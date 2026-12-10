@@ -26,7 +26,7 @@ ENV VIRTUAL_ENV=/opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 # Add non-root user
-RUN adduser appuser
+RUN adduser --disabled-password appuser
 USER appuser
 WORKDIR /home/appuser
 
