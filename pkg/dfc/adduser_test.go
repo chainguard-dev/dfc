@@ -23,7 +23,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"myuser"},
+				Args:    []string{"--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -34,7 +34,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"myuser"},
+				Args:    []string{"--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -45,7 +45,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"myuser"},
+				Args:    []string{"--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -56,7 +56,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--system", "myuser"},
+				Args:    []string{"--system", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -67,7 +67,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--system", "myuser"},
+				Args:    []string{"--system", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -78,7 +78,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--shell", "/bin/bash", "myuser"},
+				Args:    []string{"--shell", "/bin/bash", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -89,7 +89,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--shell", "/bin/bash", "myuser"},
+				Args:    []string{"--shell", "/bin/bash", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -100,7 +100,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--home", "/custom/home", "myuser"},
+				Args:    []string{"--home", "/custom/home", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -111,7 +111,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--home", "/custom/home", "myuser"},
+				Args:    []string{"--home", "/custom/home", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -122,7 +122,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--gecos", "Test User", "myuser"},
+				Args:    []string{"--gecos", "Test User", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -133,7 +133,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--gecos", "Test User", "myuser"},
+				Args:    []string{"--gecos", "Test User", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -166,7 +166,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--ingroup", "mygroup", "myuser"},
+				Args:    []string{"--ingroup", "mygroup", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -177,7 +177,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--ingroup", "mygroup", "myuser"},
+				Args:    []string{"--ingroup", "mygroup", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -188,7 +188,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--uid", "1001", "myuser"},
+				Args:    []string{"--uid", "1001", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -199,7 +199,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--uid", "1001", "myuser"},
+				Args:    []string{"--uid", "1001", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -210,7 +210,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--no-create-home", "myuser"},
+				Args:    []string{"--no-create-home", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -221,7 +221,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--no-create-home", "myuser"},
+				Args:    []string{"--no-create-home", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -232,7 +232,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 			expected: &ShellPart{
 				Command: CommandAddUser,
-				Args:    []string{"--shell", "/bin/bash", "--uid", "1001", "--ingroup", "mygroup", "myuser"},
+				Args:    []string{"--shell", "/bin/bash", "--uid", "1001", "--ingroup", "mygroup", "--disabled-password", "myuser"},
 			},
 		},
 		{
@@ -246,7 +246,7 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			expected: &ShellPart{
 				ExtraPre:  "# This is a comment",
 				Command:   CommandAddUser,
-				Args:      []string{"myuser"},
+				Args:      []string{"--disabled-password", "myuser"},
 				Delimiter: "&&",
 			},
 		},
