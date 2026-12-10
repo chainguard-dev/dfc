@@ -42,8 +42,9 @@ func ConvertUserAddToAddUser(part *ShellPart) *ShellPart {
 
 		// Process options
 		switch arg {
-		// Options that are simply removed (create home is default in adduser)
-		case "-m", "--create-home":
+		// Options that are simply removed (create home is default in adduser,
+		// and busybox adduser has no lastlog/faillog to skip)
+		case "-m", "--create-home", "-l", "--no-log-init":
 			i++
 			continue
 
