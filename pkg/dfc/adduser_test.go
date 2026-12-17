@@ -38,6 +38,28 @@ func TestConvertUserAddToAddUser(t *testing.T) {
 			},
 		},
 		{
+			name: "no log init is dropped",
+			input: &ShellPart{
+				Command: CommandUserAdd,
+				Args:    []string{"-l", "-m", "myuser"},
+			},
+			expected: &ShellPart{
+				Command: CommandAddUser,
+				Args:    []string{"myuser"},
+			},
+		},
+		{
+			name: "no log init long option is dropped",
+			input: &ShellPart{
+				Command: CommandUserAdd,
+				Args:    []string{"--no-log-init", "myuser"},
+			},
+			expected: &ShellPart{
+				Command: CommandAddUser,
+				Args:    []string{"myuser"},
+			},
+		},
+		{
 			name: "create home directory long option",
 			input: &ShellPart{
 				Command: CommandUserAdd,
