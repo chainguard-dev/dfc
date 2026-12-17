@@ -17,7 +17,7 @@ RUN curl -sL https://deb.nodesource.com/setup_${NODE_VERSION} | bash - && \
     npm install -g npm@latest
 
 # Add a non-root user
-RUN adduser --shell /bin/bash appuser
+RUN adduser --shell /bin/bash --disabled-password appuser
 WORKDIR /home/appuser/app
 RUN chown -R appuser:appuser /home/appuser
 

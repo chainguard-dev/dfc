@@ -70,7 +70,7 @@ func TestParseConvert(t *testing.T) {
 				Lines: []*DockerfileLine{
 					{
 						Raw:       `RUN ` + CommandUserAdd + ` myuser`,
-						Converted: `RUN ` + CommandAddUser + ` myuser`,
+						Converted: `RUN ` + CommandAddUser + ` --disabled-password myuser`,
 						Run: &RunDetails{
 							Shell: &RunDetailsShell{
 								Before: &ShellCommand{
@@ -85,7 +85,7 @@ func TestParseConvert(t *testing.T) {
 									Parts: []*ShellPart{
 										{
 											Command: CommandAddUser,
-											Args:    []string{"myuser"},
+											Args:    []string{"--disabled-password", "myuser"},
 										},
 									},
 								},
@@ -102,7 +102,7 @@ func TestParseConvert(t *testing.T) {
 				Lines: []*DockerfileLine{
 					{
 						Raw:       `RUN ` + CommandUserAdd + ` -m -s /bin/bash -u 1001 -g mygroup myuser`,
-						Converted: `RUN ` + CommandAddUser + ` --shell /bin/bash --uid 1001 --ingroup mygroup myuser`,
+						Converted: `RUN ` + CommandAddUser + ` --shell /bin/bash --uid 1001 --ingroup mygroup --disabled-password myuser`,
 						Run: &RunDetails{
 							Shell: &RunDetailsShell{
 								Before: &ShellCommand{
@@ -117,7 +117,7 @@ func TestParseConvert(t *testing.T) {
 									Parts: []*ShellPart{
 										{
 											Command: CommandAddUser,
-											Args:    []string{"--shell", "/bin/bash", "--uid", "1001", "--ingroup", "mygroup", "myuser"},
+											Args:    []string{"--shell", "/bin/bash", "--uid", "1001", "--ingroup", "mygroup", "--disabled-password", "myuser"},
 										},
 									},
 								},
@@ -199,7 +199,7 @@ func TestParseConvert(t *testing.T) {
 					{
 						Raw: `RUN ` + CommandGroupAdd + ` -r appgroup && ` + CommandUserAdd + ` -r -g appgroup appuser`,
 						Converted: `RUN ` + CommandAddGroup + ` --system appgroup && \
-    ` + CommandAddUser + ` --system --ingroup appgroup appuser`,
+    ` + CommandAddUser + ` --system --ingroup appgroup --disabled-password appuser`,
 						Run: &RunDetails{
 							Shell: &RunDetailsShell{
 								Before: &ShellCommand{
@@ -224,7 +224,7 @@ func TestParseConvert(t *testing.T) {
 										},
 										{
 											Command: CommandAddUser,
-											Args:    []string{"--system", "--ingroup", "appgroup", "appuser"},
+											Args:    []string{"--system", "--ingroup", "appgroup", "--disabled-password", "appuser"},
 										},
 									},
 								},
@@ -821,7 +821,7 @@ RUN echo hello world
 						Raw: `RUN apt-get update && apt-get install -y nginx && echo hello && ` + CommandUserAdd + ` myuser`,
 						Converted: `RUN apk add --no-cache nginx && \
     echo hello && \
-    ` + CommandAddUser + ` myuser`,
+    ` + CommandAddUser + ` --disabled-password myuser`,
 						Run: &RunDetails{
 							Distro:   DistroDebian,
 							Manager:  ManagerAptGet,
@@ -864,7 +864,7 @@ RUN echo hello world
 										},
 										{
 											Command: CommandAddUser,
-											Args:    []string{"myuser"},
+											Args:    []string{"--disabled-password", "myuser"},
 										},
 									},
 								},

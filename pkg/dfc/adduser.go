@@ -26,6 +26,7 @@ func ConvertUserAddToAddUser(part *ShellPart) *ShellPart {
 	var resultArgs []string
 	var username string
 	var hasUsername bool
+	var disabledPassword bool
 	i := 0
 
 	// Process arguments
@@ -99,7 +100,10 @@ func ConvertUserAddToAddUser(part *ShellPart) *ShellPart {
 
 		// Password options converted to --disabled-password
 		case "-p", "--password":
-			resultArgs = append(resultArgs, "--disabled-password")
+			if !disabledPassword {
+				resultArgs = append(resultArgs, "--disabled-password")
+				disabledPassword = true
+			}
 			if i+1 < len(part.Args) && !strings.HasPrefix(part.Args[i+1], "-") {
 				i += 2
 			} else {
@@ -119,6 +123,12 @@ func ConvertUserAddToAddUser(part *ShellPart) *ShellPart {
 			resultArgs = append(resultArgs, arg)
 			i++
 		}
+	}
+
+	// useradd creates the account without a password, but adduser prompts for
+	// one and hangs the build unless told not to.
+	if !disabledPassword {
+		resultArgs = append(resultArgs, "--disabled-password")
 	}
 
 	// Add username at the end
