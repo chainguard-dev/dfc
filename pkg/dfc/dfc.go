@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 package dfc
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"path/filepath"
@@ -195,6 +196,11 @@ func ParseDockerfile(_ context.Context, content []byte) (*Dockerfile, error) {
 	dockerfile := &Dockerfile{
 		Lines: []*DockerfileLine{},
 	}
+
+	// Drop a leading UTF-8 byte order mark (as written by some Windows
+	// editors), otherwise it is glued to the first instruction and prevents
+	// it (typically FROM) from being recognized.
+	content = bytes.TrimPrefix(content, []byte("\xef\xbb\xbf"))
 
 	// Split into lines while preserving original structure
 	lines := strings.Split(string(content), "\n")
